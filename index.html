@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>TalkMate — Someone to talk to. Someone who listens.</title>
+   
+  <link rel="manifest" href="manifest.json">
+
+  <meta name="theme-color" content="#35258f">
+
+  <link rel="apple-touch-icon" href="/icons/icon-192.png"> 
+
+  <meta name="description"
+        content="TalkMate connects you with friendly listeners for private, judgment-free conversations.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background: #fffaff;
+      color: #17164a;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* =========================
+       NAVBAR
+    ========================= */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid #eee6f5;
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 25px;
+      letter-spacing: -1px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #35258f, #ff3f87);
+      color: white;
+      font-size: 21px;
+      box-shadow: 0 8px 25px rgba(126, 68, 190, .25);
+    }
+
+    .brand span {
+      background: linear-gradient(90deg, #292078, #f42d78);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      transition: .2s;
+    }
+
+    .nav-links a:hover {
+      color: #e82e79;
+    }
+
+    .nav-button {
+      background: linear-gradient(135deg, #35258f, #ed347b);
+      color: white !important;
+      padding: 10px 19px;
+      border-radius: 30px;
+      box-shadow: 0 8px 22px rgba(200, 44, 120, .18);
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero {
+       position: relative;
+  overflow: hidden;
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255,250,255,0.97),
+      rgba(255,250,255,0.72),
+      rgba(255,250,255,0.88)
+    ),
+    url("talkmate-banner.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: rgba(210,173,244,.14);
+      left: -220px;
+      top: 100px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      border-radius: 50%;
+      background: rgba(255,115,170,.10);
+      right: -200px;
+      bottom: -100px;
+    }
+
+    .hero-container {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      width: 100%;
+      margin: auto;
+      padding: 80px 22px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 30px;
+      background: white;
+      border: 1px solid #eee0f5;
+      color: #6a4c9c;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 30px rgba(65,40,100,.07);
+    }
+
+    .hero h1 {
+      font-size: clamp(44px, 6vw, 72px);
+      line-height: 1.03;
+      letter-spacing: -3px;
+      margin-bottom: 24px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #30217e, #ee347c);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 570px;
+      font-size: 19px;
+      color: #68657d;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .primary-button {
+      border: none;
+      padding: 15px 27px;
+      border-radius: 35px;
+      background: linear-gradient(135deg, #33238c, #ed347b);
+      color: white;
+      font-weight: 700;
+      font-size: 16px;
+      box-shadow: 0 12px 30px rgba(184,50,125,.25);
+      transition: .25s;
+    }
+
+    .primary-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 17px 35px rgba(184,50,125,.32);
+    }
+
+    .secondary-button {
+      border: 1px solid #ded5e8;
+      padding: 14px 25px;
+      border-radius: 35px;
+      background: rgba(255,255,255,.75);
+      color: #30217e;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .hero-note {
+      margin-top: 18px;
+      font-size: 12px !important;
+      color: #8c879d !important;
+      margin-bottom: 0 !important;
+    }
+
+    /* Hero visual */
+
+    .hero-art {
+      position: relative;
+      min-height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .art-circle {
+      width: 370px;
+      height: 370px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #f4d9fa, #ffd9e7);
+      box-shadow:
+        0 35px 80px rgba(100,55,150,.16),
+        inset 0 0 60px rgba(255,255,255,.7);
+      position: relative;
+    }
+
+    .person {
+      position: absolute;
+      width: 235px;
+      height: 290px;
+      right: 35px;
+      bottom: 10px;
+      border-radius: 120px 120px 40px 40px;
+      background: linear-gradient(135deg, #8b4b64, #43205f);
+      transform: rotate(-4deg);
+    }
+
+    .face {
+      position: absolute;
+      width: 145px;
+      height: 175px;
+      background: #ffd4c5;
+      border-radius: 48% 52% 48% 45%;
+      top: 42px;
+      left: 52px;
+    }
+
+    .hair {
+      position: absolute;
+      width: 180px;
+      height: 175px;
+      background: #3b1d3b;
+      border-radius: 55% 55% 35% 30%;
+      top: 10px;
+      left: 25px;
+    }
+
+    .face-front {
+      position: absolute;
+      width: 125px;
+      height: 145px;
+      background: #ffd4c5;
+      border-radius: 50%;
+      top: 55px;
+      left: 67px;
+      z-index: 3;
+    }
+
+    .hair-front {
+      position: absolute;
+      width: 80px;
+      height: 150px;
+      background: #3b1d3b;
+      border-radius: 50%;
+      top: 32px;
+      left: 35px;
+      z-index: 4;
+      transform: rotate(15deg);
+    }
+
+    .headphones {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border: 11px solid #ffffff;
+      border-bottom: none;
+      border-radius: 90px 90px 0 0;
+      top: 25px;
+      left: 53px;
+      z-index: 6;
+    }
+
+    .ear-left,
+    .ear-right {
+      position: absolute;
+      width: 32px;
+      height: 65px;
+      border-radius: 15px;
+      background: #fff;
+      top: 80px;
+      z-index: 7;
+    }
+
+    .ear-left {
+      left: 43px;
+    }
+
+    .ear-right {
+      right: 40px;
+    }
+
+    .speech {
+      position: absolute;
+      right: -30px;
+      top: 55px;
+      width: 125px;
+      height: 85px;
+      border-radius: 28px 28px 8px 28px;
+      background: white;
+      box-shadow: 0 15px 40px rgba(50,20,90,.15);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .speech::after {
+      content: "";
+      position: absolute;
+      bottom: -16px;
+      left: 25px;
+      border-width: 18px 18px 0 0;
+      border-style: solid;
+      border-color: white transparent transparent transparent;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #e9347c;
+    }
+
+    .heart {
+      position: absolute;
+      left: -25px;
+      bottom: 40px;
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      background: linear-gradient(135deg,#ff4e91,#ff87b4);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 35px;
+      box-shadow: 0 15px 30px rgba(230,47,120,.25);
+    }
+
+    /* =========================
+       GENERAL SECTIONS
+    ========================= */
+
+    section {
+      padding: 90px 22px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: auto;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 55px;
+    }
+
+    .section-heading span {
+      color: #e8337c;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(32px, 4vw, 46px);
+      line-height: 1.1;
+      margin: 10px 0 15px;
+      letter-spacing: -1.5px;
+    }
+
+    .section-heading p {
+      color: #777287;
+      font-size: 17px;
+    }
+
+    /* =========================
+       HOW IT WORKS
+    ========================= */
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .step {
+      background: white;
+      border: 1px solid #eee7f4;
+      border-radius: 24px;
+      padding: 30px 24px;
+      text-align: center;
+      box-shadow: 0 15px 45px rgba(55,25,90,.05);
+      transition: .25s;
+    }
+
+    .step:hover {
+      transform: translateY(-5px);
+    }
+
+    .step-number {
+      width: 55px;
+      height: 55px;
+      margin: 0 auto 20px;
+      border-radius: 18px;
+      background: linear-gradient(135deg,#eee3ff,#ffe1eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #4a3295;
+    }
+
+    .step h3 {
+      margin-bottom: 9px;
+    }
+
+    .step p {
+      color: #777287;
+      font-size: 14px;
+    }
+
+    /* =========================
+       LISTENERS
+    ========================= */
+
+    .listeners-section {
+      background: #faf5ff;
+    }
+
+    .listeners {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 25px;
+    }
+
+    .listener-card {
+      background: white;
+      border: 1px solid #eee4f5;
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 15px 40px rgba(45,20,80,.06);
+    }
+
+    .listener-top {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 18px;
+    }
+
+    .avatar {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: linear-gradient(135deg,#ffd3e4,#d9c4ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 27px;
+    }
+
+    .listener-card h3 {
+      margin-bottom: 2px;
+    }
+
+    .status {
+      font-size: 12px;
+      color: #22915a;
+      font-weight: 700;
+    }
+
+    .languages {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 18px 0;
+    }
+
+    .tag {
+      padding: 5px 10px;
+      border-radius: 20px;
+      background: #f4effb;
+      color: #604b87;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .listener-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid #eee9f2;
+      padding-top: 17px;
+    }
+
+    .rate {
+      font-weight: 800;
+      color: #e4317b;
+    }
+
+    .small-button {
+      border: none;
+      background: #30217e;
+      color: white;
+      padding: 9px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* =========================
+       PRICING
+    ========================= */
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 25px;
+      max-width: 950px;
+      margin: auto;
+    }
+
+    .price-card {
+      background: white;
+      border: 1px solid #ebe2f3;
+      border-radius: 28px;
+      padding: 35px 28px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(50,20,80,.06);
+    }
+
+    .price-card.featured {
+      background: linear-gradient(145deg,#32227f,#8b3ba1);
+      color: white;
+      transform: scale(1.04);
+      box-shadow: 0 25px 60px rgba(60,30,130,.25);
+    }
+
+    .price-card h3 {
+      margin-bottom: 12px;
+    }
+
+    .price {
+      font-size: 42px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      margin: 10px 0;
+    }
+
+    .price-card p {
+      color: #7b7488;
+      font-size: 14px;
+    }
+
+    .price-card.featured p {
+      color: #e9ddff;
+    }
+
+    .price-button {
+      margin-top: 22px;
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 25px;
+      background: #f3edf9;
+      color: #33237e;
+      font-weight: 800;
+    }
+
+    .price-card.featured .price-button {
+      background: white;
+    }
+
+    /* =========================
+       TRUST / SAFETY
+    ========================= */
+
+    .trust {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+    }
+
+    .trust-card {
+      padding: 30px;
+      border-radius: 24px;
+      background: #fff;
+      border: 1px solid #eee6f3;
+      text-align: center;
+    }
+
+    .trust-icon {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .trust-card p {
+      color: #777287;
+      font-size: 14px;
+    }
+
+    /* =========================
+       CTA
+    ========================= */
+
+    .cta {
+      padding: 80px 22px;
+    }
+
+    .cta-box {
+      max-width: 1100px;
+      margin: auto;
+      border-radius: 35px;
+      padding: 70px 35px;
+      text-align: center;
+      color: white;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(255,255,255,.18), transparent 25%),
+        radial-gradient(circle at 90% 70%, rgba(255,160,220,.25), transparent 30%),
+        linear-gradient(135deg,#30217e,#e8337c);
+      box-shadow: 0 30px 80px rgba(60,25,120,.22);
+    }
+
+    .cta-box h2 {
+      font-size: clamp(32px,4vw,48px);
+      margin-bottom: 12px;
+    }
+
+    .cta-box p {
+      opacity: .9;
+      max-width: 580px;
+      margin: 0 auto 28px;
+    }
+
+    .cta-button {
+      background: white;
+      color: #352481;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 30px;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+      background: #171536;
+      color: white;
+      padding: 55px 22px 25px;
+    }
+
+    .footer-grid {
+      max-width: 1180px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 50px;
+    }
+
+    footer .brand {
+      margin-bottom: 15px;
+    }
+
+    footer .brand span {
+      color: white;
+      -webkit-text-fill-color: white;
+      background: none;
+    }
+
+    footer p {
+      color: #b5b0ca;
+      max-width: 390px;
+      font-size: 14px;
+    }
+
+    .footer-column h4 {
+      margin-bottom: 14px;
+    }
+
+    .footer-column a {
+      display: block;
+      color: #b5b0ca;
+      font-size: 14px;
+      margin-bottom: 9px;
+    }
+
+    .copyright {
+      max-width: 1180px;
+      margin: 40px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid #302d50;
+      color: #8e89a5;
+      font-size: 12px;
+    }
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media (max-width: 900px) {
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-art {
+        min-height: 360px;
+      }
+
+      .art-circle {
+        width: 300px;
+        height: 300px;
+      }
+
+      .steps {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .listeners,
+      .pricing,
+      .trust {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .price-card.featured {
+        transform: none;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 550px) {
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-container {
+        padding-top: 60px;
+        padding-bottom: 50px;
+      }
+
+      .hero h1 {
+        font-size: 45px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-art {
+        transform: scale(.85);
+        margin-top: -20px;
+      }
+
+      section {
+        padding: 65px 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<header class="navbar">
+
+  <div class="nav-container">
+
+    <a href="#" class="brand">
+      <div class="brand-icon">💬</div>
+      <span>TalkMate</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#listeners">Listeners</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#safety">Safety</a>
+      <a href="#book" class="nav-button">Talk Now</a>
+    </nav>
+
+  </div>
+
+</header>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+  <div class="hero-container">
+
+    <div class="hero-content">
+
+      <div class="hero-badge">
+        ❤️ Private • Friendly • Judgment-free
+      </div>
+
+      <h1>
+        Sometimes you just
+        <span class="gradient-text">need someone to talk to.</span>
+      </h1>
+
+      <p>
+        TalkMate connects you with friendly listeners for private,
+        meaningful conversations. No judgement. No awkwardness.
+        Just someone who listens.
+      </p>
+
+      <div class="hero-buttons">
+
+        <button class="primary-button"
+                onclick="openBooking()">
+          💬 Talk Now
+        </button>
+
+        <a href="#how" class="secondary-button">
+          How it works
+        </a>
+
+      </div>
+
+      <p class="hero-note">
+        18+ only • Friendly conversation & active listening • Not emergency or medical care
+      </p>
+
+    </div>
+
+
+    <!-- HERO ART -->
+
+    <div class="hero-art">
+
+      <div class="art-circle">
+
+        <div class="person">
+
+          <div class="hair"></div>
+          <div class="face"></div>
+          <div class="face-front"></div>
+          <div class="hair-front"></div>
+
+          <div class="headphones"></div>
+
+          <div class="ear-left"></div>
+          <div class="ear-right"></div>
+
+        </div>
+
+        <div class="speech">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+
+        <div class="heart">
+          ♥️
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     HOW IT WORKS
+========================= -->
+
+<section id="how">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <span>Simple & easy</span>
+
+      <h2>
+        How TalkMate works
+      </h2>
+
+      <p>
+        Getting someone to talk to shouldn't be complicated.
+      </p>
+
+    </div>
+
+
+    <div class="steps">
+
+      <div class="step">
+
+        <div class="step-number">01</div>
+
+        <h3>Choose</h3>
+
+        <p>
+          Find a listener based on language,
+          personality and availability.
+        </p>
+
+      </div>
+
+
+      <div class="step">
+
+        <div class="step-number">02</div>
+
+        <h3>Book</h3>
+
+        <p>
+          Choose how long you'd like
+          your conversation to be.
+        </p>
+
+      </div>
+
+
+      <div class="step">
+
+        <div class="step-number">03</div>
+
+        <h3>Talk</h3>
+
+        <p>
+          Have a private, respectful and
+          judgment-free conversation.
+        </p>
+
+      </div>
+
+
+      <div class="step">
+
+        <div class="step-number">04</div>
+
+        <h3>Rate</h3>
+
+        <p>
+          Share your feedback and help
+          us improve the experience.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     LISTENERS
+========================= -->
+
+<section id="listeners" class="listeners-section">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <span>Meet your listeners</span>
+
+      <h2>
+        Someone is ready to listen.
+      </h2>
+
+      <p>
+        Choose someone who speaks your language
+        and matches the kind of conversation you want.
+      </p>
+
+    </div>
+
+
+    <div class="listeners">
+
+
+      <!-- Listener 1 -->
+
+      <div class="listener-card">
+
+        <div class="listener-top">
+
+          <div class="avatar">
+            👩🏻
+          </div>
+
+          <div>
+            <h3>Ananya</h3>
+            <div class="status">● Available</div>
+          </div>
+
+        </div>
+
+        <p>
+          Friendly conversations and someone
+          to talk to after a long day.
+        </p>
+
+        <div class="languages">
+          <span class="tag">Hindi</span>
+          <span class="tag">English</span>
+        </div>
+
+        <div class="listener-bottom">
+
+          <span class="rate">
+            ₹8/min
+          </span>
+
+          <button class="small-button"
+                  onclick="openBooking()">
+            Talk
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- Listener 2 -->
+
+      <div class="listener-card">
+
+        <div class="listener-top">
+
+          <div class="avatar">
+            👩🏻
+          </div>
+
+          <div>
+            <h3>Riya</h3>
+            <div class="status">● Available</div>
+          </div>
+
+        </div>
+
+        <p>
+          Bengali, Hindi and English conversations
+          with a calm and friendly personality.
+        </p>
+
+        <div class="languages">
+          <span class="tag">Bengali</span>
+          <span class="tag">Hindi</span>
+          <span class="tag">English</span>
+        </div>
+
+        <div class="listener-bottom">
+
+          <span class="rate">
+            ₹8/min
+          </span>
+
+          <button class="small-button"
+                  onclick="openBooking()">
+            Talk
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- Listener 3 -->
+
+      <div class="listener-card">
+
+        <div class="listener-top">
+
+          <div class="avatar">
+            👩🏻
+          </div>
+
+          <div>
+            <h3>Priya</h3>
+            <div class="status">● Available</div>
+          </div>
+
+        </div>
+
+        <p>
+          Motivation, work, life conversations
+          and general friendly chats.
+        </p>
+
+        <div class="languages">
+          <span class="tag">Hindi</span>
+          <span class="tag">English</span>
+        </div>
+
+        <div class="listener-bottom">
+
+          <span class="rate">
+            ₹10/min
+          </span>
+
+          <button class="small-button"
+                  onclick="openBooking()">
+            Talk
+          </button>
+
+        </div>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     PRICING
+========================= -->
+
+<section id="pricing">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <span>Simple pricing</span>
+
+      <h2>
+        Pay only for the time you need.
+      </h2>
+
+      <p>
+        Start small. Talk comfortably.
+      </p>
+
+    </div>
+
+
+    <div class="pricing">
+
+
+      <div class="price-card">
+
+        <h3>Quick Talk</h3>
+
+        <div class="price">
+          ₹49
+        </div>
+
+        <p>
+          5 minute conversation
+        </p>
+
+        <button class="price-button"
+                onclick="openBooking()">
+          Choose
+        </button>
+
+      </div>
+
+
+      <div class="price-card featured">
+
+        <h3>Most Popular</h3>
+
+        <div class="price">
+          ₹99
+        </div>
+
+        <p>
+          10 minute conversation
+        </p>
+
+        <button class="price-button"
+                onclick="openBooking()">
+          Talk Now
+        </button>
+
+      </div>
+
+
+      <div class="price-card">
+
+        <h3>Long Talk</h3>
+
+        <div class="price">
+          ₹199
+        </div>
+
+        <p>
+          25 minute conversation
+        </p>
+
+        <button class="price-button"
+                onclick="openBooking()">
+          Choose
+        </button>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     SAFETY
+========================= -->
+
+<section id="safety" class="listeners-section">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <span>Your safety matters</span>
+
+      <h2>
+        A conversation with boundaries.
+      </h2>
+
+      <p>
+        TalkMate is designed around respectful,
+        private and comfortable conversations.
+      </p>
+
+    </div>
+
+
+    <div class="trust">
+
+
+      <div class="trust-card">
+
+        <div class="trust-icon">
+          🔒
+        </div>
+
+        <h3>Privacy</h3>
+
+        <p>
+          Don't share personal contact details.
+          Keep conversations inside the service.
+        </p>
+
+      </div>
+
+
+      <div class="trust-card">
+
+        <div class="trust-icon">
+          🛡️
+        </div>
+
+        <h3>Respect</h3>
+
+        <p>
+          Harassment, abuse and inappropriate
+          behaviour are not allowed.
+        </p>
+
+      </div>
+
+
+      <div class="trust-card">
+
+        <div class="trust-icon">
+          ❤️
+        </div>
+
+        <h3>18+ Only</h3>
+
+        <p>
+          TalkMate is intended for adults and
+          is not a replacement for professional care.
+        </p>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     CTA
+========================= -->
+
+<section id="book" class="cta">
+
+  <div class="cta-box">
+
+    <h2>
+      Ready to talk?
+    </h2>
+
+    <p>
+      Sometimes a few minutes of conversation
+      can make a difficult day feel a little lighter.
+    </p>
+
+    <button class="cta-button"
+            onclick="openBooking()">
+      💬 Start a Conversation
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+  <div class="footer-grid">
+
+    <div>
+
+      <a href="#" class="brand">
+
+        <div class="brand-icon">
+          💬
+        </div>
+
+        <span>
+          TalkMate
+        </span>
+
+      </a>
+
+      <p>
+        Someone to talk to.
+        Someone who listens.
+      </p>
+
+    </div>
+
+
+    <div class="footer-column">
+
+      <h4>TalkMate</h4>
+
+      <a href="#how">How it works</a>
+      <a href="#listeners">Listeners</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#safety">Safety</a>
+
+    </div>
+
+
+    <div class="footer-column">
+
+      <h4>Important</h4>
+
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms</a>
+      <a href="#">Community Guidelines</a>
+      <a href="#">Contact</a>
+
+    </div>
+
+  </div>
+
+
+  <div class="copyright">
+
+    © 2026 TalkMate. All rights reserved.
+    18+ only. Friendly conversation and active listening service.
+
+  </div>
+
+</footer>
+
+
+<!-- =========================
+     BOOKING MODAL
+========================= -->
+
+<div id="bookingModal"
+     style="
+       display:none;
+       position:fixed;
+       inset:0;
+       z-index:5000;
+       background:rgba(20,15,40,.65);
+       backdrop-filter:blur(8px);
+       align-items:center;
+       justify-content:center;
+       padding:20px;
+     ">
+
+  <div style="
+       background:white;
+       width:100%;
+       max-width:500px;
+       border-radius:28px;
+       padding:35px;
+       position:relative;
+       box-shadow:0 30px 80px rgba(0,0,0,.25);
+     ">
+
+    <button onclick="closeBooking()"
+            style="
+              position:absolute;
+              right:18px;
+              top:15px;
+              border:none;
+              background:#f2edf7;
+              width:35px;
+              height:35px;
+              border-radius:50%;
+              font-size:18px;
+            ">
+      ×
+    </button>
+
+    <h2 style="margin-bottom:8px;">
+      Start a conversation 💬
+    </h2>
+
+    <p style="color:#777287;margin-bottom:25px;">
+      Choose your preferred option.
+    </p>
+
+
+    <div style="
+         display:grid;
+         gap:12px;
+       ">
+
+      <button class="primary-button"
+              onclick="bookOption('5 minutes - ₹49')">
+        5 minutes — ₹49
+      </button>
+
+      <button class="primary-button"
+              onclick="bookOption('10 minutes - ₹99')">
+        10 minutes — ₹99
+      </button>
+
+      <button class="primary-button"
+              onclick="bookOption('25 minutes - ₹199')">
+        25 minutes — ₹199
+      </button>
+
+    </div>
+
+
+    <p style="
+       margin-top:20px;
+       font-size:12px;
+       color:#888;
+       text-align:center;
+     ">
+      18+ only • Friendly conversation • No sexual services
+    </p>
+
+  </div>
+
+</div>
+
+
+<script>
+
+  /*
+   * =====================================
+   * IMPORTANT:
+   *
+   * Replace this URL with your Google Form
+   * once you create your TalkMate booking form.
+   *
+   * Example:
+   *
+   * const GOOGLE_FORM_URL =
+   * "https://docs.google.com/forms/d/e/XXXXXXXX/viewform";
+   * =====================================
+   */
+
+  const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfHpX81xHU2T1o_DP5RF-9O3e21-V_IoZK2iJ4GJjxTug7zSg/viewform";
+
+
+  function openBooking() {
+
+    document.getElementById("bookingModal").style.display = "flex";
+
+  }
+
+
+  function closeBooking() {
+
+    document.getElementById("bookingModal").style.display = "none";
+
+  }
+
+
+  function bookOption(option) {
+
+    /*
+     * For now this opens your Google Form.
+     *
+     * Later we can replace this with:
+     * - Login
+     * - Payment
+     * - Wallet
+     * - Listener selection
+     * - Live calling
+     */
+
+    if (
+      GOOGLE_FORM_URL ===
+      "YOUR_GOOGLE_FORM_URL_HERE"
+    ) {
+
+      alert(
+        "Your TalkMate booking form is not connected yet. Create your Google Form and paste its link into the code."
+      );
+
+      return;
+
+    }
+
+
+    window.open(
+      GOOGLE_FORM_URL,
+      "_blank"
+    );
+
+  }
+
+
+  /*
+   * Close modal when clicking outside it.
+   */
+
+  document
+    .getElementById("bookingModal")
+    .addEventListener("click", function(event) {
+
+      if (event.target === this) {
+
+        closeBooking();
+
+      }
+
+    });
+
+
+<script>
+
+if ("serviceWorker" in navigator) {
+
+  window.addEventListener("load", () => {
+
+    navigator.serviceWorker.register("/sw.js")
+      .then(() => {
+        console.log("TalkMate PWA ready");
+      })
+      .catch(error => {
+        console.log("PWA error:", error);
+      });
+
+  });
+
+}
+
+</script>
+</body>
+</html>
